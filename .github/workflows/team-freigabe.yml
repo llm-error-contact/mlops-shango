@@ -1,0 +1,54 @@
+# Freigabe für das Team-Projekt (team/): Ein Mensch startet sie, nachdem er die Prüfung angesehen hat.
+name: Team Freigabe
+
+on:
+  workflow_dispatch:
+    inputs:
+      lauf:
+        description: Kennung des Laufs von Team Training (die lange Zahl in der Adresse des Laufs)
+        required: true
+
+permissions:
+  # Schreiben nur, um das Release anzulegen. Lesen, um die Artefakte eines anderen Laufs zu holen.
+  contents: write
+  actions: read
+
+jobs:
+  freigeben:
+    runs-on: ubuntu-latest
+    steps:
+      # Nur Läufe von Team Training auf main: Sonst passte das Modell nicht zum Code auf main
+      - run: |
+          lauf=$(gh run view "$LAUF" --json workflowName,headBranch,headSha --repo "$GITHUB_REPOSITORY")
+          workflow=$(echo "$lauf" | jq -r .workflowName)
+          zweig=$(echo "$lauf" | jq -r .headBranch)
+          if [ "$workflow" != "Team Training" ]; then echo "Der Lauf gehört zu $workflow. Freigegeben werden nur Läufe von Team Training."; exit 1; fi
+          if [ "$zweig" != "main" ]; then echo "Der Lauf kam vom Branch $zweig. Freigegeben werden nur Läufe von main."; exit 1; fi
+          # Den Commit des Trainings merken: Darauf zeigt nachher der Tag des Releases
+          echo "COMMIT=$(echo "$lauf" | jq -r .headSha)" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAUF: ${{ inputs.lauf }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: kandidat
+          path: team/kandidat
+          run-id: ${{ inputs.lauf }}
+          github-token: ${{ github.token }}
+      # Gibt es kein Artefakt pruefung, war die Prüfung nicht bestanden. Dann bricht die Freigabe hier ab.
+      - uses: actions/download-artifact@v8
+        with:
+          name: pruefung
+          path: team/kandidat
+          run-id: ${{ inputs.lauf }}
+          github-token: ${{ github.token }}
+      # Ein Release mit Modell, Metadaten und Prüfung. Der Tag beginnt mit team-modell-, so findet Team Training
+      # den champion. --target setzt den Tag auf den Commit des Trainings.
+      - working-directory: team
+        run: |
+          nummer=$(python3 -c "import json; print(json.load(open('kandidat/modell.json'))['lauf_nummer'])")
+          gh release create "team-modell-$nummer" kandidat/modell.pkl kandidat/modell.json kandidat/pruefung.json \
+            --title "Team-Modell $nummer" --notes "Freigegeben von $GITHUB_ACTOR nach bestandener Prüfung" --latest=false --target "$COMMIT" \
+            --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

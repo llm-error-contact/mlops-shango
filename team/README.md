@@ -57,6 +57,32 @@ Kriterium: modell_mape, kleiner ist besser, mindestens 1 % besser als der
 champion und besser als naiv_mape. Die Kriterien stehen in `FREIGABE.md`. Den
 Alias `champion` setzt danach ein Mensch in der Oberfläche.
 
+## Freigabe in GitHub Actions
+
+Dieselbe Regel wie oben, aber auf GitHub und mit Release statt Registry. Zwei
+Workflows, beide starten von Hand unter Actions:
+
+1. **Team Training** (`.github/workflows/team-training.yml`) trainiert mit
+   den Einstellungen aus `params.yaml` (`freigabe_ci.py trainieren`) und
+   prüft den Kandidaten gegen den champion und `naiv_mape`
+   (`freigabe_ci.py pruefen`). Unter „Use workflow from“ lässt sich ein Branch
+   wählen, so prüft man eine Änderung an `params.yaml` vor dem Merge. Nicht
+   bestanden: Der Job `pruefen` wird rot, es gibt kein Artefakt `pruefung`.
+2. **Team Freigabe** (`.github/workflows/team-freigabe.yml`): Ein Mensch gibt
+   die Kennung des Trainingslaufs ein, nachdem er die Prüfung angesehen hat.
+   Nur Läufe von **Team Training** auf `main` werden angenommen. Es entsteht
+   das Release `team-modell-N` mit `modell.pkl`, `modell.json` und
+   `pruefung.json`.
+
+Der champion ist das neueste Release mit dem Tag `team-modell-…`.
+
+Lokal derselbe Ablauf, im Ordner `team/`:
+
+```
+python freigabe_ci.py trainieren
+python freigabe_ci.py pruefen
+```
+
 <!-- AUFGABE Tag 12 A4.2: hier den Abschnitt „Ab Tag 12 mit Lockfile und .env“ ergänzen (team/DE/GRUPPENAUFGABE.md) -->
 
 ## Erwartetes Ergebnis
@@ -76,10 +102,11 @@ Modell und Metadaten liegen danach in `models/modell.pkl` und
 
 ## Aufbau
 
-| Datei               | Aufgabe                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------ |
-| `pipeline.py`       | Laden, vorbereiten, trainieren, bewerten, speichern. Einstellungen oben in `EINSTELLUNGEN` |
-| `../dvc/Dockerfile` | Das eine Image für DVC und das Team, Pakete aus `../uv.lock`                               |
+| Datei               | Aufgabe                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `pipeline.py`       | Laden, vorbereiten, trainieren, bewerten, speichern. Einstellungen oben in `EINSTELLUNGEN`  |
+| `../dvc/Dockerfile` | Das eine Image für DVC und das Team, Pakete aus `../uv.lock`                                |
+| `freigabe_ci.py`    | Training und Freigabe-Prüfung für GitHub Actions, Regel aus `pipeline.py` und `FREIGABE.md` |
 
 ## Grenzen und bekannte Abweichungen
 

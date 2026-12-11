@@ -31,6 +31,7 @@ ci/<stage>.sh           one script per CI stage (format, markdown, lint, parity,
                         Actions and `just <stage>`; ci/lib.sh shared helpers
 ci/check.sh             runs one stage or `all` (`just check`); stage table
 .github/workflows/      GitHub Actions -> ci/<stage>.sh
+docs/                   diagrams (Mermaid, German): workflows, interactions, Python files, dependencies
 tools/md_zeilen.py      Markdown: wraps text to 80, checks max. 120, aligns tables
 tools/Dockerfile        check image shango-tools (Python, Git, uv, just); usage in tools/README.md
 mlflow/, minio/         local services (docker compose)
@@ -111,6 +112,9 @@ Commit identity: `llm.error.contact <llm@error.contact>`; agents add their own
   a note to the existing entry. Cite only what a trustworthy source confirms
   (publisher, DOI, arXiv, proceedings, official docs): authors, year, title,
   venue, no invented links.
+- Diagrams live in `docs/` as Mermaid code blocks. When a workflow, a `ci/`
+  script, a Python module or a dependency changes, update the matching diagram
+  in the same pull request (`docs/README.md` lists them).
 - `TODO.md`: remove items that are done; add repo work you notice that is not
   a course task.
 

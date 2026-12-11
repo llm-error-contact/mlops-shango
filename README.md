@@ -75,8 +75,31 @@ infra/           Terraform für den Speicher (MinIO)
 mlflow/, minio/  lokale Dienste (docker compose)
 notebooks/       Startnotebooks aus dem Kurs
 ci/, .github/    Prüfungen, gemeinsam für GitHub Actions und lokal
+docs/            Diagramme: Workflows, Python-Dateien, Abhängigkeiten
 tools/           Prüf-Image, Markdown-Werkzeug
 ```
+
+## Diagramme
+
+Wie die Workflows zusammenspielen, in Kurzform (Mermaid, GitHub zeichnet es):
+
+```mermaid
+flowchart LR
+  PR["Pull Request"] --> CHK["checks.yaml"] --> MAIN["main"]
+  MAIN --> TRN["training.yml<br/>trainieren, pruefen"]
+  TRN --> FRG["freigabe.yml<br/>Mensch gibt frei"]
+  FRG --> REL[("Release Latest<br/>champion")]
+  REL -->|"Vergleich"| TRN
+```
+
+Alle Diagramme liegen in [`docs/`](docs/README.md):
+
+| Datei                                                | Inhalt                                        |
+| ---------------------------------------------------- | --------------------------------------------- |
+| [`docs/workflows.md`](docs/workflows.md)             | jeder Workflow als Diagramm                   |
+| [`docs/zusammenspiel.md`](docs/zusammenspiel.md)     | Gesamtbild, Ablauf bis zum champion, Rollback |
+| [`docs/python-module.md`](docs/python-module.md)     | Python-Dateien und Aufrufe in `pipeline.py`   |
+| [`docs/abhaengigkeiten.md`](docs/abhaengigkeiten.md) | Pakete, Images, Actions, Dienste              |
 
 ## So arbeiten wir
 
@@ -137,8 +160,9 @@ It holds two projects side by side: `taxi/` (trip-duration model, one per
 participant) and `team/` (hourly power demand in Germany, one per team), with
 DVC, MLflow, Terraform, containers built from `uv.lock`, and CI on GitHub
 Actions. Tasks of the current day: [`TASKS-EN.md`](TASKS-EN.md). Quick start:
-`just setup`, then `just check`. Dates, fees, certificates and exam rules are
-KHMI's, not this repository's.
+`just setup`, then `just check`. Diagrams of the workflows, the Python files
+and the dependencies (Mermaid, German labels) are in [`docs/`](docs/README.md).
+Dates, fees, certificates and exam rules are KHMI's, not this repository's.
 
 AI use is labelled with [0rwx](https://0rwx.com/): this repository is at level
 **WRITE** (AI has read and write access, humans review). Every AI-written file

@@ -81,6 +81,10 @@ Modell und Metadaten liegen danach in `models/modell.pkl` und
 | `pipeline.py`       | Laden, vorbereiten, trainieren, bewerten, speichern. Einstellungen oben in `EINSTELLUNGEN` |
 | `../dvc/Dockerfile` | Das eine Image für DVC und das Team, Pakete aus `../uv.lock`                               |
 
+Wer `pipeline.py` aufruft, was es aufruft und wie die DVC-Stufen Dateien
+austauschen, zeigen die Diagramme in
+[`../docs/python-module.md`](../docs/python-module.md).
+
 ## Grenzen und bekannte Abweichungen
 
 - Nur Kalender, Temperatur und frühere Last. Feiertage, Ferien und Wind- oder

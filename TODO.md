@@ -28,6 +28,24 @@
   - [ ] team coverage is 50 % because `team/pipeline-duplicate.py` has no
         tests: merge it into `team/pipeline.py` (commit "duplicate pipelines,
         merge later") or exclude it in `ci/coveragerc` until then
+- [ ] make the root workflows match the repo layout (found while drawing
+      `docs/workflows.md`, not yet confirmed by a run)
+  - [ ] `training.yml` installs `requirements.txt`, which no longer exists
+        (packages are in `uv.lock`): use `uv sync --frozen` with a group
+  - [ ] `freigabe_ci.py` does `import pipeline`, but `pipeline.py` and
+        `params.yaml` are in `team/`: run it from `team/` or set the path
+  - [ ] `checks.yaml` runs on `push` and `pull_request`: a branch with an open
+        pull request is checked twice. Limit `push` to `main`
+  - [ ] `ci/train.sh`, `ci/gate.sh`, `ci/release.sh` belong to Taxi (moved to
+        `taxi-dm`) and no workflow calls them; `ci/check.sh` still maps them
+        to `training.yml`/`freigabe.yml`, `ci/lib.sh` still lists `taxi` in
+        `PROJEKTE`. Remove them here or reconnect them
+- [ ] two different "champions" exist: the MLflow aliases in
+      `pipeline.freigabe()` and the GitHub release with Latest in
+      `freigabe_ci.pruefen()`; decide which one counts, or document both in
+      `team/FREIGABE.md`
+- [ ] the check image uses uv 0.11.3 (`tools/Dockerfile`), the DVC image and
+      the workflows 0.13.9: align the versions
 - [ ] enable GitHub Actions on the fork `llm-error-contact/mlops-shango`
       (Actions tab), so pushed branches get CI before a pull request
 - [ ] `dvc/*.sh`, `taxi/dvc-shell.sh`, `team/dvc-shell.sh`, `tools/dvc-shell.sh`

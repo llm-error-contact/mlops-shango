@@ -2,11 +2,14 @@
 
 Hilfen für Pflege und CI des Repos / helpers for maintaining the repo.
 
-| Datei / file     | Zweck / purpose                                                                                                                                                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Dockerfile`     | Prüf-Image `shango-tools`: Python 3.14, Git, uv, just. Führt `ci/check.sh` und alle `just`-Befehle aus, ohne dass etwas lokal installiert sein muss / check image: runs `ci/check.sh` and every `just` recipe without local installs |
-| `md_zeilen.py`   | Markdown auf 80 Zeichen umbrechen, höchstens 120 prüfen (`just fmt`, `ci/check.sh markdown`) / wrap Markdown to 80, check max. 120                                                                                                   |
-| `rebase_alle.sh` | Alle lokalen Branches auf `upstream/main` rebasen, Konflikte überspringen (`just rebase-alle`) / rebase all local branches onto `upstream/main`, skip conflicts                                                                      |
+| Datei / file      | Zweck / purpose                                                                                                                                                                                                                      |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Dockerfile`      | Prüf-Image `shango-tools`: Python 3.14, Git, uv, just. Führt `ci/check.sh` und alle `just`-Befehle aus, ohne dass etwas lokal installiert sein muss / check image: runs `ci/check.sh` and every `just` recipe without local installs |
+| `md_zeilen.py`    | Markdown auf 80 Zeichen umbrechen, höchstens 120 prüfen (`just fmt`, `ci/check.sh markdown`) / wrap Markdown to 80, check max. 120                                                                                                   |
+| `rebase_alle.sh`  | Alle lokalen Branches auf `upstream/main` rebasen, Konflikte überspringen (`just rebase-alle`) / rebase all local branches onto `upstream/main`, skip conflicts                                                                      |
+| `set_language.sh` | Legt den Link `team/GRUPPENAUFGABE.md` auf `team/$PROJECT_LANGUAGE/` an (braucht `WORKSPACE_ROOT`, `PROJECT_LANGUAGE` aus `.envrc`) / links the group task in the chosen language                                                    |
+| `setup_dvc.sh`    | Trägt Endpunkt und Zugang in den DVC-Remote `minio` ein, Zugang mit `--local` (braucht `DVC_STORAGE_ENDPOINT_URL`, `DVC_STORAGE_USER`, `DVC_STORAGE_PASSWORD`; der Remote muss schon existieren) / configures the DVC remote `minio` |
+| `dvc-shell.sh`    | Shell in einem Image `dvc-shell:$DVC_VERSION`, das kein Rezept baut (siehe [`TODO.md`](../TODO.md)); `team/dvc-shell.sh` ist ein Link darauf / shell in an image no recipe builds                                                    |
 
 ## Prüf-Image bauen / build the check image
 
@@ -44,6 +47,12 @@ Dateien (etwa nach `just fmt`) Ihnen; mit Docker unter Linux root, dann
 `sudo chown -R $USER .`. / On Linux with SELinux add `:Z`; with Docker on
 Linux new files belong to root.
 
+In einem Git-Worktree ist `.git` nur eine Datei, die auf den Hauptklon zeigt.
+Dann zusätzlich den `.git`-Ordner des Hauptklons unter demselben Pfad
+einhängen, sonst findet `git ls-files` nichts (`ci/parity.sh`,
+`tools/md_zeilen.py`). / In a git worktree also mount the main clone's `.git`
+at the same path, otherwise `git ls-files` finds nothing.
+
 Die `.venv` liegt im Container (`/opt/venv`), nicht im Repo; eine lokale
 `.venv` aus `just setup` bleibt unberührt. / The `.venv` lives in the
 container, a local `.venv` from `just setup` is left alone.
@@ -55,9 +64,9 @@ Stand bringen. Konflikte werden übersprungen. / After a pull request was
 merged, move all local branches onto the new state. Conflicts are skipped.
 
 ```bash
-just rebase-alle                  # Basis upstream/main / base upstream/main
-just rebase-alle origin/main      # andere Basis / other base
-bash tools/rebase_alle.sh         # ohne just / without just
+just rebase-alle                  # Basis origin/main (Standard im justfile) / base origin/main
+just rebase-alle upstream/main    # andere Basis / other base
+bash tools/rebase_alle.sh         # ohne just: Basis upstream/main / without just: upstream/main
 ```
 
 Das Skript holt alle Remotes, bricht bei uncommitteten Änderungen ab, lässt

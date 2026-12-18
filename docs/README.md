@@ -14,6 +14,14 @@ zeigt die Erweiterung *Markdown Preview Mermaid Support* sie in der Vorschau.
 | [`abhaengigkeiten.md`](abhaengigkeiten.md)          | Pakete, Images, Actions, Dienste, Netzquellen                  |
 | [`team/docs/PIPELINE.md`](../team/docs/PIPELINE.md) | vom Team: Schritte von `pipeline.py` als Tabelle, für Kubeflow |
 
+Dazu Seiten ohne Diagramme:
+
+| Datei                                  | Inhalt                                                              |
+| -------------------------------------- | ------------------------------------------------------------------- |
+| [`konfiguration.md`](konfiguration.md) | Umgebungsvariablen, CI-Schalter, Ports, wo Zugangsdaten liegen      |
+| [`dienste.md`](dienste.md)             | MLflow, MinIO, Terraform, DVC, Kubeflow, Airflow, Notebooks starten |
+| [`doku-luecken.md`](doku-luecken.md)   | Prüfung der Dokumentation: was behoben ist, was offen bleibt        |
+
 Weitere Dokumentation: Architektur und Entscheidungen des Team-Projekts stehen
 in [`../team/docs/`](../team/docs/) (`architektur.md`, `adr-*.md`). Die Logos
 für die KI-Kennzeichnung liegen in [`img/`](img/).

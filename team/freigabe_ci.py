@@ -23,6 +23,11 @@ def parameter():
 
 
 def trainieren():
+    """Kandidat trainieren: Daten laden, mit dem Abschnitt trainieren aus params.yaml trainieren.
+
+    Schreibt modell.pkl und modell.json nach kandidat/. commit und lauf_nummer kommen aus
+    GITHUB_SHA und GITHUB_RUN_NUMBER, lokal steht dort "lokal".
+    """
     daten, datenstand = pipeline.laden()
     teile = pipeline.vorbereiten(daten)
     modell = pipeline.trainieren(teile, **parameter())
@@ -40,6 +45,7 @@ def trainieren():
 
 
 def laden_modell(ordner):
+    """Lädt ordner/modell.pkl. Gibt None zurück, wenn es die Datei nicht gibt (noch kein champion)."""
     pfad = os.path.join(ordner, "modell.pkl")
     if not os.path.exists(pfad):
         return None
@@ -55,6 +61,12 @@ def besser(neu, alt):
 
 
 def pruefen():
+    """Freigabe-Prüfung: Kandidat gegen VERGLEICH und, falls vorhanden, gegen den champion.
+
+    Beide Modelle werden auf demselben Testteil bewertet. Bestanden: kandidat/pruefung.json.
+    Nicht bestanden: Exitcode 1. Steht GITHUB_STEP_SUMMARY in der Umgebung, kommt die Tabelle
+    auch in die Zusammenfassung des Laufs.
+    """
     daten, _datenstand = pipeline.laden()
     teile = pipeline.vorbereiten(daten)
     kandidat = pipeline.bewerten(laden_modell("kandidat"), teile)

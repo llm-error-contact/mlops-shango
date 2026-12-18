@@ -58,6 +58,7 @@ def parameter_lesen(argumente: list[str]) -> dict:
 
 
 def main():
+    """Lädt die übersetzte Pipeline (YAML) nach Kubeflow (KFP_HOST) hoch und startet einen Lauf."""
     # Erstes Argument: der übersetzte Bauplan (YAML), danach die Parameter
     if len(sys.argv) < 2:
         sys.exit("Aufruf: starten.py <pipeline.yaml> [name=wert ...]")

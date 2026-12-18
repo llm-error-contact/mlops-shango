@@ -34,10 +34,16 @@ ci/<stage>.sh           one script per CI stage (format, markdown, lint, parity,
 ci/check.sh             runs one stage or `all` (`just check`); stage table
 .github/workflows/      GitHub Actions -> ci/<stage>.sh
 docs/                   repo-wide docs: diagrams (Mermaid, German) of workflows, interactions,
-                        Python files, dependencies; docs of the team project go to team/docs/
+                        Python files, dependencies; konfiguration.md (env vars, ports, credentials),
+                        dienste.md (starting MLflow, MinIO, Terraform, DVC, Kubeflow, Airflow),
+                        doku-luecken.md (documentation audit, open items);
+                        docs of the team project go to team/docs/
 tools/md_zeilen.py      Markdown: wraps text to 80, checks max. 120, aligns tables
 tools/Dockerfile        check image shango-tools (Python, Git, uv, just); usage in tools/README.md
 mlflow/, minio/         local services (docker compose)
+infra/                  Terraform for the MinIO bucket
+.devcontainer/          Codespace with kind for Kubeflow; deploy_kubeflow.sh, open_ports.sh,
+                        kfp.sh at the root (see docs/dienste.md)
 dvc/                    tool image and helper scripts for DVC shells
 notebooks/              start notebooks from the course
 airflow/                Airflow DAG of the team project

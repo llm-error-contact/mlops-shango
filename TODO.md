@@ -38,9 +38,9 @@
   - [ ] loading SMARD and Bright Sky is copied three times
         (`pipeline.laden`, `team_pipeline.daten_laden`, `airflow/team_dag.py`)
 - [ ] `dvc/*.sh`, `team/dvc-shell.sh`, `tools/dvc-shell.sh` still use image
-      names that no longer exist (`strom-dvc`, `dvc-shell:${DVC_VERSION}`), and
-      the `just` recipes `dvc-build`, `team-shell` they pointed to are gone:
-      add a recipe for the DVC shell or remove the scripts
+      names that no recipe builds (`strom-dvc`, `dvc-shell:${DVC_VERSION}`);
+      `just dvc-build` and `just team-shell` use `shango-dvc:1` instead:
+      point the scripts there or remove them
 - [ ] `.envrc`: `MLFLOW_TRACKING_URI` points to an internal host and
       `T2_DAY=09` is fixed; move both into the git-ignored `.env` (day 12
       adds `team/.env.example`;

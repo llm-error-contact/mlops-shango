@@ -1,6 +1,6 @@
 """Pipeline Strombedarf: Netzlast in Deutschland für jede Stunde vorhersagen.
 
-Aufruf im Team-Image (im Ordner mit dieser Datei):
+Aufruf im Team-Image (im Wurzelordner des Repos, der Container arbeitet in /work/team):
 docker run --rm --add-host=host.docker.internal:host-gateway -e MLFLOW_TRACKING_URI=http://host.docker.internal:5050 -e AUTOR=kuerzel --mount "type=bind,src=.,target=/work" -w /work/team shango-dvc:1 python pipeline.py
 """
 
@@ -345,6 +345,14 @@ def protokoll(autor):
 # |     |                 |                       | function Call: lauf()               |                        |                      |
 # |     |Next UP: holen() |                       |                                     |                        |                      |
 def main():
+    """Einstieg: liest params.yaml (--config) und führt genau eine Aktion aus.
+
+    --holen, --stufe vorbereiten|trainieren: eine DVC-Stufe (dvc.yaml), ohne MLflow-Lauf
+    --protokoll: den committeten Stand als MLflow-Lauf festhalten
+    --freigabe: champion und challenger in der Model Registry vergleichen
+    --suche: Hyperparameter-Suche; ohne Option: Einzellauf (lauf). Beide im Experiment EXPERIMENT.
+    Das Kürzel für den Tag autor kommt aus --autor oder der Umgebungsvariable AUTOR.
+    """
     parser = argparse.ArgumentParser(
         description="Team-Pipeline: ein Lauf, eine Hyperparameter-Suche oder eine DVC-Stufe."
     )
@@ -427,6 +435,11 @@ def suche():
 # |-----|---------|-------------------------------|--------------------------------------------------------|-------------------------------------|------------|
 # | 11  | lauf()  | Configuration, data, PARAMETER | Saved model, metadata, registered model; return: None | mlflow, sklearn, json, pickle, platform | ?? Minuten |
 def lauf():
+    """Einzellauf im aktiven MLflow-Lauf: laden, vorbereiten, mit PARAMETER trainieren, bewerten.
+
+    Speichert Modell und Metadaten nach models/, registriert das Modell als neue Version von
+    MODELL und setzt den Alias challenger (als_challenger).
+    """
     daten, datenstand = laden()
     print("Datenstand:", datenstand)
     mlflow.log_params(EINSTELLUNGEN)

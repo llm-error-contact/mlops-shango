@@ -15,8 +15,10 @@ wären zum Beispiel Netzbetreiber, die Kraftwerke einplanen.
 ## Voraussetzungen
 
 - Docker (Docker Desktop, unter Linux auch die Docker Engine)
-- MLflow läuft (Ordner `lab6/mlflow`, `docker compose up -d`). Jeder Lauf
-  erscheint unter http://localhost:5050.
+- MLflow läuft (im Wurzelordner `just mlflow-up`, also
+  `docker compose -f mlflow/compose.yaml up -d`). Jeder Lauf erscheint unter
+  http://localhost:5050. Ports und Umgebungsvariablen:
+  [`../docs/konfiguration.md`](../docs/konfiguration.md).
 - Internet: rund 100 Abrufe bei SMARD und 25 bei Bright Sky, ein Lauf dauert
   etwa 2 bis 3 Minuten
 

@@ -99,6 +99,11 @@ Alle Diagramme liegen in [`docs/`](docs/README.md):
 | [`docs/python-module.md`](docs/python-module.md)     | Python-Dateien, DVC, Kubeflow, Airflow        |
 | [`docs/abhaengigkeiten.md`](docs/abhaengigkeiten.md) | Pakete, Images, Actions, Dienste              |
 
+Umgebungsvariablen, Ports und Zugangsdaten stehen in
+[`docs/konfiguration.md`](docs/konfiguration.md), wie man MLflow, MinIO,
+Terraform, DVC, Kubeflow und Airflow startet, in
+[`docs/dienste.md`](docs/dienste.md).
+
 ## So arbeiten wir
 
 - **Aufgaben stehen im Code** als `# AUFGABE Ax.y`, dort wo geändert wird. Die

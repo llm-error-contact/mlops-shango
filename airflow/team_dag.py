@@ -1,3 +1,11 @@
+"""Airflow-DAG team_datenabzug: Rohdaten des Team-Projekts laden und melden.
+
+Startet nur von Hand (schedule=None), Parameter von und bis wie daten_von und daten_bis in
+team/params.yaml. Der Task laden holt Netzlast (SMARD) und Temperatur (Bright Sky) und schreibt
+ORDNER/daten.parquet; melden schreibt eine Zeile ins Log. Braucht eine Airflow-Umgebung mit
+pandas, pyarrow und requests; im Repository liegt keine.
+"""
+
 from pathlib import Path
 
 import pendulum
